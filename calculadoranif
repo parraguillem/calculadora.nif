@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora de NIF</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+        }
+        .modal {
+            display: flex;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            text-align: center;
+            width: 300px;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin: 10px 0;
+            font-size: 16px;
+        }
+        button {
+            padding: 10px;
+            width: 100%;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        #resultado {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="modal">
+    <div class="modal-content">
+        <h2>Calculadora de NIF</h2>
+        <input type="text" id="dni" placeholder="Introduce 8 dígitos" maxlength="8">
+        <button onclick="calcularNIF()">Calcular letra</button>
+        <div id="resultado"></div>
+    </div>
+</div>
+
+<script>
+    function calcularNIF() {
+        const dni = document.getElementById("dni").value;
+        const letras = "TRWAGMYFPDXBNJZSQVHLCKE";
+
+        if (!/^\d{8}$/.test(dni)) {
+            document.getElementById("resultado").innerText =
+                "Debes introducir exactamente 8 números.";
+            return;
+        }
+
+        const resto = dni % 23;
+        const letra = letras.charAt(resto);
+
+        document.getElementById("resultado").innerText =
+            "Tu NIF es: " + dni + letra;
+    }
+</script>
+
+</body>
+</html>
